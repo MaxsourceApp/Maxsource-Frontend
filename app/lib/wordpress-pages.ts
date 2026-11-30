@@ -151,11 +151,30 @@ function getPagesApiUrl() {
   return new URL(`${apiUrl.replace(/\/$/, "")}/pages`);
 }
 
+async function fetchWordPress(url: string, init?: RequestInit): Promise<Response> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      return await fetch(url, init);
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+      }
+    }
+  }
+
+  const details =
+    lastError instanceof Error ? lastError.message : String(lastError);
+  throw new Error(`WordPress request failed after 3 attempts: ${details}`);
+}
+
 export async function getWordPressPage(slug: string): Promise<WordPressPage | null> {
   const url = getPagesApiUrl();
   url.searchParams.set("slug", slug);
   url.searchParams.set("_embed", "1");
-  const response = await fetch(url.toString(), {
+  const response = await fetchWordPress(url.toString(), {
     cache: process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
   });
 
@@ -212,7 +231,9 @@ export async function getWordPressPageRoutes(): Promise<WordPressPageRoute[]> {
 
   for (let page = 1; page <= totalPages; page += 1) {
     url.searchParams.set("page", String(page));
-    const response = await fetch(url.toString(), { cache: "force-cache" });
+    const response = await fetchWordPress(url.toString(), {
+      cache: "force-cache",
+    });
     if (!response.ok) {
       throw new Error(`WordPress returned ${response.status} while listing pages.`);
     }

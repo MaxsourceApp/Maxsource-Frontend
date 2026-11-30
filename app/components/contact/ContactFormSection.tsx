@@ -126,7 +126,7 @@ export default function ContactFormSection() {
         }
 
         setIsSubmitted(true);
-        router.replace("/thankyou");
+        router.replace("/thankyou/");
       })
       .catch((submissionError: unknown) => {
         setError(
