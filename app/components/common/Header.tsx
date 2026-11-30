@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { HeaderData, MenuItem } from "../../lib/header-menu";
 import { getLocalPageHref } from "../../lib/page-routes";
 
@@ -18,6 +19,25 @@ function getHeaderMenuUrl() {
 
 function getMenuHref(url: string, fallback = "/") {
   return getLocalPageHref(url, fallback);
+}
+
+function normalizePathname(pathname: string) {
+  return pathname.replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase() || "/";
+}
+
+function isMenuItemActive(item: MenuItem, pathname: string): boolean {
+  const href = getMenuHref(item.url);
+  if (href.startsWith("/")) {
+    const itemPath = normalizePathname(href);
+    if (
+      pathname === itemPath ||
+      (itemPath !== "/" && pathname.startsWith(`${itemPath}/`))
+    ) {
+      return true;
+    }
+  }
+
+  return item.children.some((child) => isMenuItemActive(child, pathname));
 }
 
 function isAboutMenu(item: MenuItem) {
@@ -80,7 +100,11 @@ function MenuLink({
   showArrow?: boolean;
   onNavigate?: () => void;
 }) {
+  const pathname = normalizePathname(usePathname() ?? "/");
   const href = getMenuHref(item.url);
+  const isCurrentPage =
+    href.startsWith("/") && normalizePathname(href) === pathname;
+  const className = isMenuItemActive(item, pathname) ? "is-active" : undefined;
   const content = (
     <>
       {item.title}
@@ -89,12 +113,22 @@ function MenuLink({
   );
 
   if (href.startsWith("/")) {
-    return <Link href={href} onClick={onNavigate}>{content}</Link>;
+    return (
+      <Link
+        href={href}
+        className={className}
+        aria-current={isCurrentPage ? "page" : undefined}
+        onClick={onNavigate}
+      >
+        {content}
+      </Link>
+    );
   }
 
   return (
     <a
       href={href}
+      className={className}
       target={item.target || undefined}
       rel={item.target === "_blank" ? "noreferrer" : undefined}
       onClick={onNavigate}

@@ -329,8 +329,11 @@
         line-height: 28px;
   }
 
-  .mobile-navigation__main > li:first-child .mobile-navigation__main-row > a {
+  .mobile-navigation__main-row > a.is-active,
+  .mobile-navigation__category-heading > a.is-active,
+  .mobile-navigation__links a.is-active {
     color: var(--highlighted-red);
+    font-weight: 600;
   }
 
   .mobile-navigation__main-row > button,
