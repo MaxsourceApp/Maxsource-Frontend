@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import PageBanner from "./PageBanner";
 import HomeWhatWeDoSection from "../home/WhatWeDoSection";
+import ThankYouStepsSection from "../contact/ThankYouStepsSection";
 import WhyMaxsourceSection from "../services/WhyMaxsourceSection";
 import WhatWeBuildSection from "../services/WhatWeBuildSection";
 import OurStrengthsSection from "../services/OurStrengthsSection";
@@ -88,6 +89,7 @@ export default async function WordPressPageLayout({
   return (
     <main className="content-page">
       {slug !== "contact" && <PageBanner page={page} />}
+      {slug === "thankyou" && <ThankYouStepsSection page={page} />}
       {innerServicePageSlugs.has(slug) && !isCoreServicePage && (
         <WhyMaxsourceSection page={page} />
       )}

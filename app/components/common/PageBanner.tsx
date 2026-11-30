@@ -37,6 +37,7 @@ export default async function PageBanner({ page }: { page: WordPressPage }) {
   const title = acf?.banner_title || page.title.rendered;
   const description = acf?.banner_description || page.excerpt.rendered;
   const buttonText = acf?.banner_button_text || "Discuss Your Project";
+  const buttonHref = page.slug === "thankyou" ? "/work" : "/contact";
 
   return (
     <section
@@ -71,7 +72,7 @@ export default async function PageBanner({ page }: { page: WordPressPage }) {
           />
         )}
         {buttonText && (
-          <Link className="button page-banner__button" href="/contact">
+          <Link className="button page-banner__button" href={buttonHref}>
             <WordPressText value={buttonText.trim()} />
           </Link>
         )}

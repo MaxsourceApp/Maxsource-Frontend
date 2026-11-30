@@ -11,6 +11,10 @@ export interface WordPressPage {
     banner_description?: string;
     banner_button_text?: string;
     call_to_action?: string;
+    thankyou_steps_title?: string;
+    thankyou_step_column_1?: string;
+    thankyou_step_column_2?: string;
+    thankyou_step_column_3?: string;
     core_our_services_title?: string;
     our_core_services?: string;
     core_service_why_maxsource_title?: string;

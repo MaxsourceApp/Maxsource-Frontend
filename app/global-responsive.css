@@ -820,7 +820,7 @@ gap: 17px;
     grid-template-columns: 1fr;
   }
 
-  .what-we-do__card--featured {
+  .what-we-do__card--active {
     grid-row: span 1;
   }
 
@@ -996,7 +996,7 @@ gap: 17px;
   }
 
   .what-we-do__card,
-  .what-we-do__card--featured {
+  .what-we-do__card--active {
     flex: 0 0 100%;
     min-height: 265px;
     grid-row: auto;
@@ -1006,8 +1006,75 @@ gap: 17px;
     scroll-snap-align: start;
   }
 
-  .what-we-do__card--featured {
+  .what-we-do__card--active {
     background: #0c0b0a;
+  }
+
+  .what-we-do__card {
+    border-color: #302e2b;
+    background: #0c0b0a;
+    color: #b7b4b1;
+  }
+
+  .what-we-do__card h3,
+  .what-we-do__card h4 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .what-we-do__card img {
+    filter: brightness(0) invert(1);
+  }
+
+  .what-we-do__card .what-we-do__card-number {
+    color: #b7b4b1;
+  }
+
+  .what-we-do__card .what-we-do__tags span {
+    border-color: #3a3835;
+    color: #d6d4ce;
+  }
+
+  .what-we-do__card:not(.what-we-do__card--active) .what-we-do__card-description {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  .what-we-do__card:not(.what-we-do__card--active) .what-we-do__tags {
+    display: flex;
+  }
+
+  .what-we-do__card .what-we-do__cta {
+    flex-wrap: wrap;
+  }
+
+  .what-we-do__card .what-we-do__learn-more {
+    padding: 0 16px;
+    border: 1px solid #5a5650;
+    border-radius: 7px;
+    color: #fff;
+  }
+
+  .what-we-do__card--active .what-we-do__learn-more {
+    display: inline-flex;
+  }
+
+  .what-we-do__card .what-we-do__discuss {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    background: #ffae00;
+    color: #17120a;
+    font-size: 12px;
+  }
+
+  .what-we-do__card .what-we-do__discuss:hover {
+    background: #e99f00;
+    color: #17120a;
   }
 
   .industries-we-serve {
@@ -1122,8 +1189,8 @@ gap: 17px;
     width: min(100%, 290px);
   }
 
-  .what-we-do__card--featured h3,
-  .what-we-do__card--featured h4 {
+  .what-we-do__card--active h3,
+  .what-we-do__card--active h4 {
     font-size: 28px;
     line-height: 1.15;
   }
@@ -1151,6 +1218,29 @@ gap: 17px;
 }
 
 @media (max-width: 760px) {
+  body .thank-you-steps-section {
+    padding: 40px 0 48px;
+  }
+
+  body .thank-you-steps-section__inner {
+    width: min(calc(100% - 36px), 1100px);
+  }
+
+  body .thank-you-steps-section__grid {
+    grid-template-columns: 1fr;
+  }
+
+  body .thank-you-steps-section__step {
+    min-height: 0;
+    padding: 24px;
+    border-right: 0;
+    border-bottom: 1px solid #e8e6e3;
+  }
+
+  body .thank-you-steps-section__step:last-child {
+    border-bottom: 0;
+  }
+
   .section-intro {
     grid-template-columns: 1fr;
     align-items: start;

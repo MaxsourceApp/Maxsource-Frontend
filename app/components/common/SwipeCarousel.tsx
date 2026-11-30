@@ -1,19 +1,39 @@
 "use client";
 
-import { Children, type ReactNode, useRef, useState } from "react";
+import {
+  Children,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 export default function SwipeCarousel({
   children,
   className,
   label,
+  resetKey,
 }: {
   children: ReactNode;
   className: string;
   label: string;
+  resetKey?: string | number;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const itemCount = Children.count(children);
+
+  useLayoutEffect(() => {
+    if (resetKey === undefined || !viewportRef.current) {
+      return;
+    }
+
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    viewportRef.current.scrollTo({ left: 0, behavior });
+    setActiveIndex(0);
+  }, [resetKey]);
 
   function goToItem(index: number) {
     const viewport = viewportRef.current;

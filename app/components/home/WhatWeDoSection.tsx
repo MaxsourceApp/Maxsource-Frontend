@@ -1,12 +1,12 @@
 import type { WordPressPage } from "../../lib/wordpress-pages";
 import SectionIntro from "../common/SectionIntro";
-import SwipeCarousel from "../common/SwipeCarousel";
+import WhatWeDoCards from "./WhatWeDoCards";
 import WordPressText, {
   normalizeWordPressHtml,
   wrapBareTextInParagraphs,
 } from "../common/WordPressText";
 
-function addFeaturedTags(content: string) {
+function addServiceTags(content: string) {
   return content.replace(/<h6\b[^>]*>([\s\S]*?)<\/h6>/i, (heading, tagContent: string) => {
     if (/<\/?(?!br\b)[a-z][^>]*>/i.test(tagContent)) {
       return heading;
@@ -92,29 +92,18 @@ export default function HomeWhatWeDoSection({ page }: { page: WordPressPage }) {
       />
 
       {cards.length > 0 && (
-        <SwipeCarousel className="what-we-do__grid" label="Services">
-          {cards.map((card) => {
+        <WhatWeDoCards
+          cards={cards.map((card) => {
             const normalizedContent = normalizeWordPressHtml(card.content);
-            const content = wrapBareTextInParagraphs(
-              card.id === 1 ? addFeaturedTags(normalizedContent) : normalizedContent,
-              card.id === 1 ? undefined : "what-we-do__card-description",
-            );
-            const numberMarkup =
-              card.id > 1
-                ? `<span class="what-we-do__card-number" aria-hidden="true">${String(card.id).padStart(2, "0")}</span>`
-                : "";
-
-            return (
-              <article
-                className={`what-we-do__card${card.id === 1 ? " what-we-do__card--featured" : ""}`}
-                key={card.id}
-                dangerouslySetInnerHTML={{
-                  __html: normalizeWordPressHtml(`${numberMarkup}${content}`),
-                }}
-              />
-            );
+            return {
+              id: card.id,
+              content: wrapBareTextInParagraphs(
+                addServiceTags(normalizedContent),
+                "what-we-do__card-description",
+              ),
+            };
           })}
-        </SwipeCarousel>
+        />
       )}
     </section>
   );

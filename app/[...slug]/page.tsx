@@ -24,6 +24,7 @@ const dedicatedPageSlugs = new Set([
   "services",
   "privacy-policy",
   "sitemap",
+  "thankyou",
   "virtual-assistance-services",
   "web-cms-development",
   "wordpress-development",

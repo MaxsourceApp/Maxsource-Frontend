@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import "./ContactFormSection.css";
 
 const serviceOptions = [
@@ -57,6 +58,7 @@ function toggleSelection(values: string[], value: string) {
 }
 
 export default function ContactFormSection() {
+  const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [serviceAreas, setServiceAreas] = useState<string[]>([]);
   const [engagements, setEngagements] = useState<string[]>([]);
@@ -124,6 +126,7 @@ export default function ContactFormSection() {
         }
 
         setIsSubmitted(true);
+        router.replace("/thankyou");
       })
       .catch((submissionError: unknown) => {
         setError(
