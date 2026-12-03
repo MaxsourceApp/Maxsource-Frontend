@@ -1,0 +1,348 @@
+.apply-now {
+  padding: clamp(42px, 7vw, 88px) 0;
+  background: #f5f5f5;
+  color: #171614;
+}
+
+.apply-now__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 70px);
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+}
+
+.apply-now__intro {
+  padding-top: 6px;
+}
+
+.apply-now__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: #777370;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.apply-now__eyebrow span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #ef1717;
+}
+
+.apply-now__intro > h2 {
+  margin: 0 0 24px;
+  color: #111;
+  font-family: poppins, sans-serif;
+  font-size: clamp(29px, 3.5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2.24px;
+  line-height: 1.19;
+}
+
+.apply-now__intro > h2 strong {
+  color: #ef1717;
+}
+
+.apply-now__intro > h2 > span {
+  display: block;
+}
+
+.apply-now__intro > h2 > .apply-now__title-highlight {
+  color: #ef1717;
+}
+
+.apply-now__description {
+    color: #6B6A67;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.apply-now__description p {
+  margin: 0 0 18px;
+}
+
+.apply-now__description p:last-child {
+  margin-bottom: 0;
+}
+
+.apply-now__contact {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e8e6e3;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.apply-now__contact h3 {
+    color: #232323;
+    font-family: var(--body-font), Arial, Helvetica, sans-serif;
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.apply-now__contact a {
+    color: #232323;
+    text-underline-offset: 2px;
+    font-size: 15px;
+    line-height: 24px;
+}
+
+.application-form-card {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid #e8e6e3;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(34 27 23 / 4%);
+}
+
+.application-form {
+  display: grid;
+  gap: 20px;
+}
+
+.application-form__heading h2 {
+    color: #232323;
+    font-family: var(--body-font), Arial, Helvetica, sans-serif;
+    margin: 0 0 4px;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+.application-form__heading p {
+    color: #232323;
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.application-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.application-form legend, .application-form__upload-title {
+    color: #FE0000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    display: block;
+}
+
+.application-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.application-form__fields label {
+    color: #55534F;
+    letter-spacing: 1.92px;
+    text-transform: uppercase;
+    gap: 12px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 12px;
+    display: grid;
+}
+
+.application-form__fields input,
+.application-form__fields select,
+.application-form__fields textarea {
+    color: #6B6A67;
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    background: #FCFBF9;
+    border: 1px solid #E4E2DE;
+    border-radius: 2px;
+    padding: 9px 10px;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 23.2px;
+}
+
+.application-form__fields input::placeholder,
+.application-form__fields textarea::placeholder {
+  color: #999590;
+}
+
+.application-form__fields input:focus,
+.application-form__fields select:focus,
+.application-form__fields textarea:focus {
+  border-color: #ef9b92;
+  outline: 2px solid rgb(241 155 143 / 20%);
+}
+
+.application-form__fields select {
+  cursor: pointer;
+}
+
+.application-form__fields textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.application-form__full-width {
+  grid-column: 1 / -1;
+}
+
+.application-form__upload {
+  display: block;
+  cursor: pointer;
+}
+
+.application-form__upload-title {
+  margin-bottom: 8px;
+}
+
+.application-form__upload-box {
+  position: relative;
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed #e8e6e3;
+  background: #fcfbf9;
+  color: #55534f;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.application-form__upload:hover .application-form__upload-box,
+.application-form__upload.is-dragging .application-form__upload-box {
+  border-color: #ef1717;
+  background: #fffafa;
+}
+
+.application-form__upload-box > span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.application-form__upload-box strong {
+    color: #232323;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.application-form__upload-box small {
+    color: #232323;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.application-form__upload-box input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.application-form__upload:focus-within .application-form__upload-box {
+  outline: 2px solid rgb(241 155 143 / 40%);
+  outline-offset: 2px;
+}
+
+.application-form__honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+.application-form__submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.application-form__submit{
+  cursor: pointer;
+  display: inline-flex;
+    width: 18%;
+}
+
+.application-form__note {
+    color: #232323;
+    margin: 0px 0 0;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 21px;
+}
+
+.application-form__error {
+  margin: -8px 0 0;
+  color: #bd1e1e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.application-form__success {
+  padding: 32px 8px;
+  text-align: center;
+}
+
+.application-form__success h2 {
+  margin: 0 0 8px;
+  color: #171614;
+  font-family: var(--body-font), Arial, Helvetica, sans-serif;
+  font-size: 24px;
+}
+
+.application-form__success p {
+  margin: 0;
+  color: #777370;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .apply-now__inner {
+    grid-template-columns: 1fr;
+    width: min(100% - 36px, 600px);
+  }
+}
+
+@media (max-width: 480px) {
+  .apply-now__inner {
+    width: min(100% - 28px, 600px);
+  }
+
+  .application-form-card {
+    padding: 18px 14px;
+  }
+
+  .application-form__fields {
+    gap: 10px 8px;
+  }
+}

@@ -10,6 +10,7 @@ export interface WordPressPage {
     banner_title?: string;
     banner_description?: string;
     banner_button_text?: string;
+    apply_now?: string;
     call_to_action?: string;
     thankyou_steps_title?: string;
     thankyou_step_column_1?: string;

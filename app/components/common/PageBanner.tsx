@@ -4,7 +4,7 @@ import { getWordPressMediaBackground } from "../../lib/wordpress-media";
 import WordPressText, { normalizeWordPressHtml } from "./WordPressText";
 
 function BannerTitle({ title }: { title: string }) {
-  const emphasis = /(automate|laravel|clients|growing.|Remote Team|business forward.|globally|reaching out.|Web & CMS)/i.exec(title);
+  const emphasis = /(automate|laravel|clients|growing.|Remote Team|business forward.|globally|reaching out.|Web & CMS|Start Here!)/i.exec(title);
   if (!emphasis || emphasis.index === undefined) {
     return <WordPressText value={title} />;
   }
@@ -37,7 +37,12 @@ export default async function PageBanner({ page }: { page: WordPressPage }) {
   const title = acf?.banner_title || page.title.rendered;
   const description = acf?.banner_description || page.excerpt.rendered;
   const buttonText = acf?.banner_button_text || "Discuss Your Project";
-  const buttonHref = page.slug === "thankyou" ? "/work" : "/contact";
+  const buttonHref =
+    page.slug === "thankyou"
+      ? "/work"
+      : page.slug === "apply-now"
+        ? "/career"
+        : "/contact";
 
   return (
     <section

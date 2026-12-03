@@ -23,7 +23,6 @@ interface ParsedOpenRole {
   details: { label: string; value: string }[];
   responsibilities: { number: string; text: string }[];
   skills: string[];
-  applyHref: string;
   applyText: string;
   fallbackContent: string;
 }
@@ -65,9 +64,6 @@ function parseRole({ id, content }: OpenRole): ParsedOpenRole {
     /<a\b[^>]*href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a>/i.exec(
       withoutTitle,
     );
-  const applyHref = applyMatch
-    ? (applyMatch[1] ?? applyMatch[2] ?? applyMatch[3] ?? "#")
-    : "#";
   const contentWithoutAction = applyMatch
     ? withoutTitle.replace(applyMatch[0], "")
     : withoutTitle;
@@ -137,9 +133,6 @@ function parseRole({ id, content }: OpenRole): ParsedOpenRole {
     details,
     responsibilities,
     skills: skillsText.split(",").map((skill) => skill.trim()).filter(Boolean),
-    applyHref: /^(?:https?:|mailto:|tel:|\/|#)/i.test(applyHref)
-      ? applyHref
-      : "#",
     applyText: applyMatch ? getPlainText(applyMatch[4]) : "",
     fallbackContent: headings.length === 0 ? getPlainText(contentWithoutAction) : "",
   };
@@ -307,7 +300,7 @@ export default function OpenRolesSection({
                   {selectedRole.applyText && (
                     <Link
                       className="button open-roles__apply"
-                      href={selectedRole.applyHref}
+                      href={`/apply-now?position=${encodeURIComponent(selectedRole.title)}`}
                     >
                       {selectedRole.applyText}
                     </Link>

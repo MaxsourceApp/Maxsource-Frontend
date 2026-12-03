@@ -7,6 +7,7 @@ import {
 const dedicatedPageSlugs = new Set([
   "about-us",
   "ai-solutions",
+  "apply-now",
   "blog",
   "codeigniter-development",
   "contact",
