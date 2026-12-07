@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { HeaderData, MenuItem } from "../../lib/header-menu";
 import { getLocalPageHref } from "../../lib/page-routes";
+import MegaMenuArrow from "./MegaMenuArrow";
 
 function getHeaderMenuUrl() {
   const apiUrl = process.env.NEXT_PUBLIC_WORDPRESS_API_URL;
@@ -52,6 +53,29 @@ function isMainMenuDropdown(item: MenuItem) {
   return isServicesMenu(item) || isAboutMenu(item);
 }
 
+const serviceDescriptions: Record<string, string> = {
+  "web & cms development":
+    "Scalable websites, web applications and CMS platforms built on proven frameworks.",
+  "mobile app development":
+    "iOS and Android apps designed to deliver useful, engaging experiences across devices.",
+  "digital marketing":
+    "SEO, paid media and social campaigns designed to grow visibility and attract customers.",
+  "ecommerce development":
+    "Flexible online stores built to create smoother shopping experiences and support growth.",
+  "ai solutions":
+    "Practical AI, machine learning and automation solutions for everyday business workflows.",
+  "healthcare outsourcing":
+    "Skilled healthcare operations support to help teams manage complex administrative work.",
+  "virtual assistance services":
+    "Flexible virtual support for administrative, marketing and research tasks.",
+  "remote teams":
+    "Dedicated technology teams that extend your capacity and work alongside your business.",
+};
+
+function getServiceDescription(category: MenuItem) {
+  return serviceDescriptions[category.title.trim().toLowerCase()] || category.description;
+}
+
 function MainMenuDropdownArrow({ className }: { className?: string }) {
   return (
     <svg
@@ -69,35 +93,15 @@ function MainMenuDropdownArrow({ className }: { className?: string }) {
   );
 }
 
-function MegaMenuArrow() {
-  return (
-    <svg
-      className="mega-menu__arrow"
-      width="8"
-      height="8"
-      viewBox="0 0 8 8"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M0.600098 7.26667L7.26676 0.600006M7.26676 6.60001V0.600006H1.26676"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        stroke="#FE0000"
-      />
-    </svg>
-  );
-}
-
 function MenuLink({
   item,
   showArrow = false,
+  label,
   onNavigate,
 }: {
   item: MenuItem;
   showArrow?: boolean;
+  label?: string;
   onNavigate?: () => void;
 }) {
   const pathname = normalizePathname(usePathname() ?? "/");
@@ -107,7 +111,7 @@ function MenuLink({
   const className = isMenuItemActive(item, pathname) ? "is-active" : undefined;
   const content = (
     <>
-      {item.title}
+      {label ?? item.title}
       {showArrow && <MegaMenuArrow />}
     </>
   );
@@ -464,9 +468,15 @@ export default function Header({ initialData }: { initialData: HeaderData | null
                                 <div className="mega-menu__heading">
                                   <div>
                                     <h2>{category.title}</h2>
-                                    {category.description && <p>{category.description}</p>}
+                                    {getServiceDescription(category) && (
+                                      <p>{getServiceDescription(category)}</p>
+                                    )}
                                   </div>
-                                  <MenuLink item={category} onNavigate={closeMegaMenu} />
+                                  <MenuLink
+                                    item={category}
+                                    label="View all"
+                                    onNavigate={closeMegaMenu}
+                                  />
                                 </div>
                                 {category.children.length > 0 ? (
                                   <ul className="mega-menu__links">

@@ -5,7 +5,7 @@
 
 .remote-team-trust__inner {
   display: grid;
-  grid-template-columns: minmax(150px, 0.75fr) minmax(0, 3.25fr);
+  grid-template-columns: minmax(150px, .75fr) minmax(0, 2.5fr);
   align-items: center;
   gap: 30px;
   width: min(84%, 1120px);
@@ -13,10 +13,11 @@
 }
 
 .remote-team-trust__heading {
-  margin: 0;
-  color: #777370;
-  font-size: 13px;
-  line-height: 1.4;
+    color: #7E8492;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: 2%;
 }
 
 .remote-team-trust__heading strong {
@@ -157,6 +158,12 @@
   gap: 16px;
 }
 
+.remote-team-expertise__action {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .remote-team-process {
   padding: 54px 0 58px;
   background: #fff;
@@ -176,13 +183,6 @@
   margin: 0 auto;
 }
 
-.remote-team-process .section-intro__description {
-  max-width: 760px;
-  margin: 10px auto 0;
-  color: #777370;
-  font-size: 13px;
-}
-
 .remote-team-process__steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -200,45 +200,49 @@
   text-align: center;
 }
 
-.remote-team-process__step:not(:last-child)::after {
-  position: absolute;
-  top: 25px;
-  left: calc(50% + 25px);
-  width: calc(100% - 50px);
-  height: 1px;
-  background: #dedad6;
-  content: "";
+.remote-team-process__step:not(:last-child):after {
+    content: "";
+    background: #E4E2DE;
+    width: calc(100% - 50px);
+    height: 2px;
+    position: absolute;
+    top: 25px;
+    left: calc(50% + 25px);
 }
 
 .remote-team-process__marker {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  width: 50px;
-  height: 50px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e1ded9;
-  border-radius: 50%;
-  background: #fff;
-  color: #777370;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+    z-index: 1;
+    color: #6B6A67;
+    background: #fff;
+    border: 2px solid #e1ded9;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    position: relative;
 }
 
 .remote-team-process__step:first-child .remote-team-process__marker {
-  border-color: #ef2424;
-  background: #ef2424;
+  border-color: #fe0000;
+  background: #fe0000;
+  box-shadow: 0 0 0 8px rgb(254 0 0 / 16%);
   color: #fff;
+  font-size: 16px;
 }
 
 .remote-team-process__label {
-  max-width: 150px;
-  margin-top: 12px;
-  color: #777370;
-  font-size: 13px;
-  line-height: 1.35;
+    color: #6B6A67;
+    max-width: 150px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 21.25px;
+    font-weight: 600;
+    letter-spacing: -0.34px;
 }
 
 .remote-team-process__step:first-child .remote-team-process__label {
@@ -364,13 +368,15 @@
   letter-spacing: -0.42px;
   white-space: nowrap;
 }
-
+h2#working-with-maxsource-19 {
+    padding-bottom: 12px;
+}
 .remote-team-technologies__item:not(.remote-team-technologies__item--open)
   .remote-team-technologies__trigger {
   flex: 1 1 auto;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 12px;
+  padding: 20px 54px 26px 38px;
 }
 
 .remote-team-technologies__item:not(.remote-team-technologies__item--open)

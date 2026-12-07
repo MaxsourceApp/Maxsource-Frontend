@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { BlogCategory, BlogPost } from "../../lib/posts";
 import { normalizeWordPressHtml, stripWordPressTagsPreservingBreaks } from "../common/WordPressText";
+import MegaMenuArrow from "../common/MegaMenuArrow";
 import "./BlogSection.css";
 
 interface BlogSectionProps {
@@ -23,25 +24,27 @@ function getPostCategories(post: BlogPost) {
   return post._embedded?.["wp:term"]?.[0] ?? [];
 }
 
-function formatDate(date: string) {
+function formatDate(date: string, month: "short" | "long" = "short") {
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return "";
   return parsed.toLocaleDateString("en-US", {
-    month: "short",
+    month,
     day: "numeric",
     year: "numeric",
   });
 }
 
-function PostMeta({ post }: { post: BlogPost }) {
+function PostMeta({ post, longDate = false }: { post: BlogPost; longDate?: boolean }) {
   const categories = getPostCategories(post);
   return (
     <div className="blog-card__meta">
       {categories[0] && <span>{categories[0].name}</span>}
-      {formatDate(post.date) && (
+      {formatDate(post.date, longDate ? "long" : "short") && (
         <>
           <i aria-hidden="true" />
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <time dateTime={post.date}>
+            {formatDate(post.date, longDate ? "long" : "short")}
+          </time>
         </>
       )}
     </div>
@@ -99,6 +102,13 @@ export default function BlogSection({ posts, categories }: BlogSectionProps) {
               {featuredPosts[0].excerpt.rendered && (
                 <p>{stripWordPressTagsPreservingBreaks(featuredPosts[0].excerpt.rendered)}</p>
               )}
+              <Link
+                className="blog-featured__read"
+                href={getPostHref(featuredPosts[0])}
+              >
+                Read article
+                <MegaMenuArrow className="blog-card__read-arrow" color="#101010" />
+              </Link>
             </article>
           )}
           {featuredPosts.length > 1 && (
@@ -120,62 +130,70 @@ export default function BlogSection({ posts, categories }: BlogSectionProps) {
       )}
 
       <div className="blog-browse">
-        <h2>Browse by topic</h2>
-        <div className="blog-filters" role="group" aria-label="Filter posts by topic">
-          {["All", ...categoryNames].map((category) => (
+        <div className="blog-browse__inner">
+          <div className="blog-browse__header">
+            <div>
+              <p className="blog-browse__eyebrow">02 / All articles</p>
+              <h2>Browse by topic</h2>
+            </div>
+            <div className="blog-filters" role="group" aria-label="Filter posts by topic">
+              {["All", ...categoryNames].map((category) => (
+                <button
+                  type="button"
+                  key={category}
+                  className={activeCategory === category ? "is-active" : ""}
+                  aria-pressed={activeCategory === category}
+                  onClick={() => selectCategory(category)}
+                >
+                  {category === "All" && activeCategory === "All"}
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {visibleBrowsePosts.length === 0 ? (
+            <p className="blog-empty">No posts are available in this topic.</p>
+          ) : (
+            <div className="blog-grid">
+              {visibleBrowsePosts.map((post) => (
+                <article className="blog-card" key={post.id}>
+                  {getPostImage(post) ? (
+                    <Link className="blog-card__image" href={getPostHref(post)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={getPostImage(post)}
+                        alt={post._embedded?.["wp:featuredmedia"]?.[0]?.alt_text ?? ""}
+                      />
+                    </Link>
+                  ) : (
+                    <div className="blog-card__image" aria-hidden="true" />
+                  )}
+                  <PostMeta post={post} longDate />
+                  <h3>
+                    <Link href={getPostHref(post)}>
+                      <span dangerouslySetInnerHTML={{ __html: normalizeWordPressHtml(post.title.rendered) }} />
+                    </Link>
+                  </h3>
+                  <Link className="blog-card__read" href={getPostHref(post)}>
+                    Read article
+                    <MegaMenuArrow className="blog-card__read-arrow" color="#101010" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {visibleBrowsePosts.length < browsePosts.length && (
             <button
               type="button"
-              key={category}
-              className={activeCategory === category ? "is-active" : ""}
-              aria-pressed={activeCategory === category}
-              onClick={() => selectCategory(category)}
+              className="blog-load-more"
+              onClick={() => setVisibleCount((count) => count + 9)}
             >
-              {category === "All" && activeCategory === "All" && <span aria-hidden="true" />}
-              {category}
+              Load More
             </button>
-          ))}
+          )}
         </div>
-
-        {visibleBrowsePosts.length === 0 ? (
-          <p className="blog-empty">No posts are available in this topic.</p>
-        ) : (
-          <div className="blog-grid">
-            {visibleBrowsePosts.map((post) => (
-              <article className="blog-card" key={post.id}>
-                {getPostImage(post) ? (
-                  <Link className="blog-card__image" href={getPostHref(post)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={getPostImage(post)}
-                      alt={post._embedded?.["wp:featuredmedia"]?.[0]?.alt_text ?? ""}
-                    />
-                  </Link>
-                ) : (
-                  <div className="blog-card__image" aria-hidden="true" />
-                )}
-                <PostMeta post={post} />
-                <h3>
-                  <Link href={getPostHref(post)}>
-                    <span dangerouslySetInnerHTML={{ __html: normalizeWordPressHtml(post.title.rendered) }} />
-                  </Link>
-                </h3>
-                {post.excerpt.rendered && (
-                  <p>{stripWordPressTagsPreservingBreaks(post.excerpt.rendered)}</p>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-
-        {visibleBrowsePosts.length < browsePosts.length && (
-          <button
-            type="button"
-            className="blog-load-more"
-            onClick={() => setVisibleCount((count) => count + 9)}
-          >
-            Load More
-          </button>
-        )}
       </div>
     </section>
   );

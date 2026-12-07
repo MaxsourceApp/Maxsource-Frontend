@@ -16,9 +16,13 @@
   align-self: stretch;
 }
 
-.project-case-study__sidebar nav {
+.project-case-study__sidebar-sticky {
   position: sticky;
   top: 112px;
+}
+
+.project-case-study__sidebar nav {
+  position: static;
 }
 
 .project-case-study__nav-title {
@@ -54,8 +58,7 @@
 }
 
 .project-case-study__contact {
-  position: sticky;
-  top: 370px;
+  position: static;
   margin-top: 32px;
   padding: 20px 16px;
   border: 1px solid #e8e6e3;
@@ -227,11 +230,11 @@ color: #333333;
 .project-case-study__approach-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid #e8e6e3;
+  border: 1px solid #e8e6e3;
 }
 
 .project-case-study__approach-card {
-  padding: 18px 16px 0 0;
+  padding: 18px;
 }
 
 .project-case-study__approach-card + .project-case-study__approach-card {
@@ -303,7 +306,7 @@ color: #333333;
 
 .project-case-study__channel-card .project-case-study__card-copy {
   color: #85817d;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .project-case-study__outcome ul {
@@ -337,3 +340,6 @@ color: #333333;
   color: #111;
 }
 
+header.project-case-study__section-heading h2 strong {
+    color: #fe0000;
+}

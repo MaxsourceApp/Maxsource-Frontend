@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import WordPressText from "./WordPressText";
 
 interface SectionIntroProps {
+  action?: ReactNode;
   smallTitle?: string;
   title?: string;
   description?: string;
@@ -45,6 +47,7 @@ function HighlightedTitle({
 }
 
 export default function SectionIntro({
+  action,
   smallTitle,
   title,
   description,
@@ -66,6 +69,7 @@ export default function SectionIntro({
             <HighlightedTitle title={title} highlight={highlight} />
           </h2>
         )}
+        {action && <div className="section-intro__action">{action}</div>}
       </div>
       {description && <p className="section-intro__description"><WordPressText value={description} /></p>}
     </div>

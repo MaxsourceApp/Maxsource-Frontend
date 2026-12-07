@@ -51,7 +51,15 @@ function getHeadingSlug(title: string, index: number) {
 
 function prepareArticle(content: string) {
   const headings: ArticleHeading[] = [];
-  const html = content.replace(
+  const firstHeading = /<h2\b[^>]*>[\s\S]*?<\/h2>/i.exec(content);
+  const introductionHtml = firstHeading
+    ? content.slice(0, firstHeading.index)
+    : content;
+  const hasIntroduction = Boolean(getPlainText(introductionHtml));
+  const contentWithIntroduction = hasIntroduction
+    ? `<div id="article-introduction" class="blog-post-article__introduction">${introductionHtml}</div>${content.slice(firstHeading?.index ?? content.length)}`
+    : content;
+  const html = contentWithIntroduction.replace(
     /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,
     (_match, attributes: string, titleMarkup: string) => {
       const title = getPlainText(titleMarkup);
@@ -61,7 +69,7 @@ function prepareArticle(content: string) {
       return `<h2${cleanAttributes} id="${id}">${titleMarkup}</h2>`;
     },
   );
-  return { html, headings };
+  return { html, headings, hasIntroduction };
 }
 
 function getReadTime(content: string) {
@@ -94,7 +102,7 @@ export default function BlogPostPage({
   post: BlogPost;
   latestPosts: BlogPost[];
 }) {
-  const { html, headings } = prepareArticle(post.content.rendered);
+  const { html, headings, hasIntroduction } = prepareArticle(post.content.rendered);
   const category = post._embedded?.["wp:term"]?.[0]?.[0]?.name;
   const author = post._embedded?.author?.[0]?.name || "Maxsource Team";
   const date = formatDate(post.date);
@@ -120,12 +128,15 @@ export default function BlogPostPage({
         </div>
       </header>
 
-      <div className={`blog-post-layout${headings.length === 0 ? " blog-post-layout--no-toc" : ""}`}>
-        {headings.length > 0 && (
+      <div className={`blog-post-layout${headings.length === 0 && !hasIntroduction ? " blog-post-layout--no-toc" : ""}`}>
+        {(headings.length > 0 || hasIntroduction) && (
           <aside className="blog-post-toc" aria-label="In this article">
             <p className="blog-post-toc__title">In this article</p>
             <nav>
               <ul>
+                {hasIntroduction && (
+                  <li><a href="#article-introduction">Introduction</a></li>
+                )}
                 {headings.map((heading) => (
                   <li key={heading.id}>
                     <a href={`#${heading.id}`}>{heading.title}</a>
@@ -161,7 +172,7 @@ export default function BlogPostPage({
                 <p>Keep Reading</p>
                 <h2 id="blog-latest-title">Latest Blogs</h2>
               </div>
-              <Link className="button blog-latest__all" href="/blog">
+              <Link className="button" href="/blog">
                 View All Blogs
               </Link>
             </header>

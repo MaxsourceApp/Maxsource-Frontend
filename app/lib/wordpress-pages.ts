@@ -75,6 +75,7 @@ export interface WordPressPage {
     remote_team_expertise_column_4?: string;
     remote_team_expertise_column_5?: string;
     remote_team_expertise_column_6?: string;
+    expertise_button?: string;
     process_title?: string;
     process_counts?: string;
     open_roles_title?: string;

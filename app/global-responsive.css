@@ -1640,6 +1640,10 @@ gap: 17px;
     position: static;
   }
 
+  body .project-case-study__sidebar-sticky {
+    position: static;
+  }
+
   body .project-case-study__sidebar nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -2005,6 +2009,25 @@ gap: 17px;
     padding-top: 36px;
   }
 
+  body .blog-browse__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  body .blog-filters {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  body .blog-filters::-webkit-scrollbar {
+    display: none;
+  }
+
   body .blog-featured {
     grid-template-columns: 1fr;
   }
@@ -2028,9 +2051,17 @@ gap: 17px;
 }
 
 @media (max-width: 520px) {
-  body .blog-featured,
-  body .blog-browse {
+  body .blog-featured {
     width: min(calc(100% - 28px), 1120px);
+  }
+
+  body .blog-browse {
+    width: 100%;
+    padding: 34px 14px 44px;
+  }
+
+  body .blog-browse__inner {
+    width: 100%;
   }
 
   body .blog-featured__side,

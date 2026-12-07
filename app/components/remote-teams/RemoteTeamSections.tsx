@@ -56,6 +56,27 @@ function parseBenefit(content?: string): RemoteTeamBenefit | null {
   };
 }
 
+function parseExpertiseButton(content?: string) {
+  const anchor = /<a\b([^>]*)>([\s\S]*?)<\/a>/i.exec(
+    normalizeWordPressHtml(content ?? ""),
+  );
+  if (!anchor) {
+    return null;
+  }
+
+  const href = getAttribute(anchor[0], "href")?.trim();
+  const label = getPlainText(anchor[2]);
+  if (
+    !href ||
+    !label ||
+    !(/^(?:#|\/(?!\/)|https?:\/\/)/i.test(href))
+  ) {
+    return null;
+  }
+
+  return { href, label };
+}
+
 function parseTrustedLogos(content: string) {
   const normalized = normalizeWordPressHtml(content);
   const firstImageIndex = normalized.search(/<img\b/i);
@@ -224,6 +245,7 @@ export function RemoteTeamExpertiseSection({ page }: { page: WordPressPage }) {
   ]
     .map(parseBenefit)
     .filter((item): item is RemoteTeamBenefit => item !== null);
+  const expertiseButton = parseExpertiseButton(acf?.expertise_button);
   const sectionId = `remote-team-expertise-${page.id}`;
   const smallTitle = heading
     ? getPlainText(titleContent.slice(0, heading.index))
@@ -233,7 +255,7 @@ export function RemoteTeamExpertiseSection({ page }: { page: WordPressPage }) {
     ? getPlainText(titleContent.slice(heading.index + heading[0].length))
     : "";
 
-  if (!smallTitle && !title && !description && expertise.length === 0) {
+  if (!smallTitle && !title && !description && expertise.length === 0 && !expertiseButton) {
     return null;
   }
 
@@ -270,6 +292,13 @@ export function RemoteTeamExpertiseSection({ page }: { page: WordPressPage }) {
                 )}
               </article>
             ))}
+          </div>
+        )}
+        {expertiseButton && (
+          <div className="remote-team-expertise__action">
+            <a className="button" href={expertiseButton.href}>
+              {expertiseButton.label}
+            </a>
           </div>
         )}
       </div>

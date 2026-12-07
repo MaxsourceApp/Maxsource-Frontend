@@ -6,7 +6,7 @@
 }
 
 .contact-form-section__intro {
-  padding: clamp(36px, 6vw, 72px) clamp(24px, 5vw, 64px);
+  padding: clamp(36px, 6vw, 43px) clamp(24px, 5vw, 64px);
   background:
     radial-gradient(ellipse at 18% 100%, rgb(167 0 0 / 46%), transparent 58%),
     linear-gradient(132deg, #180000 0%, #3b0000 58%, #170000 100%);
@@ -302,7 +302,7 @@ background: var(--button-color);
     border: 1px solid #E4E2DE;
     border-radius: 2px;
     padding: 9px 11px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
 }
 
@@ -314,7 +314,17 @@ background: var(--button-color);
 }
 
 .contact-form__fields select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10' fill='none'%3E%3Cpath d='m2 2 6 6 6-6' stroke='%23292623' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px 9px;
   cursor: pointer;
+}
+
+.contact-form__fields select::-ms-expand {
+  display: none;
 }
 
 .contact-form__message textarea {
@@ -349,7 +359,7 @@ background: var(--button-color);
   color: #5b5752;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
 }

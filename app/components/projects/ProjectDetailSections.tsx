@@ -225,20 +225,22 @@ export default function ProjectDetailSections({ project }: { project: ProjectPos
     <section className="project-case-study">
       <div className="project-case-study__layout">
         <aside className="project-case-study__sidebar">
-          <nav aria-label="On this page">
-            <p className="project-case-study__nav-title">On this page</p>
-            <ul>
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="project-case-study__contact">
-            <h2>Need more traffic and conversions?</h2>
-            <p>Tell us about your goals.</p>
-            <Link className="button" href="/contact/">Contact Us</Link>
+          <div className="project-case-study__sidebar-sticky">
+            <nav aria-label="On this page">
+              <p className="project-case-study__nav-title">On this page</p>
+              <ul>
+                {sections.map((section) => (
+                  <li key={section.id}>
+                    <a href={`#${section.id}`}>{section.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="project-case-study__contact">
+              <h2>Need more traffic and conversions?</h2>
+              <p>Tell us about your goals.</p>
+              <Link className="button" href="/contact/">Contact Us</Link>
+            </div>
           </div>
         </aside>
 

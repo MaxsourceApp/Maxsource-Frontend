@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import useCarouselAutoPlay from "./useCarouselAutoPlay";
 
 export interface Testimonial {
   id: number;
@@ -32,12 +33,20 @@ export default function TestimonialsCarousel({
   const slideCount = Math.max(1, testimonials.length - cardsPerSlide + 1);
   const currentSlide = Math.min(activeSlide, slideCount - 1);
   const slideWidth = 100 / slideCount;
+  const advanceSlide = useCallback(() => {
+    setActiveSlide((slide) => (slide + 1) % slideCount);
+  }, [slideCount]);
+  const { isPlaying } = useCarouselAutoPlay({
+    itemCount: slideCount,
+    currentIndex: currentSlide,
+    onAdvance: advanceSlide,
+  });
 
   return (
     <div className="testimonials-carousel">
       <div
         className="testimonials-carousel__viewport"
-        aria-live="polite"
+        aria-live={isPlaying ? "off" : "polite"}
         onTouchStart={(event) => {
           touchStartX.current = event.touches[0]?.clientX ?? null;
         }}

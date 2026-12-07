@@ -20,8 +20,6 @@
 
 .open-roles .section-intro__description {
   margin: 10px auto 0;
-  color: #777370;
-  font-size: 13px;
 }
 
 .open-roles__filters {
@@ -45,15 +43,15 @@
 }
 
 .open-roles__filter--active {
-  border-color: #ef1717;
-  background: #ef1717;
+  border-color: var(--highlighted-red);
+  background: var(--highlighted-red);
   color: #fff;
 }
 
 .open-roles__filter:focus-visible,
 .open-roles__role:focus-visible,
 .open-roles__apply:focus-visible {
-  outline: 2px solid #ef1717;
+  outline: 2px solid var(--highlighted-red);
   outline-offset: 3px;
 }
 
@@ -198,6 +196,7 @@
     margin: 0;
     font-size: 14.5px;
     line-height: 22.5px;
+    font-weight: 600;
 }
 
 .open-roles__responsibilities h4, .open-roles__skills h4 {

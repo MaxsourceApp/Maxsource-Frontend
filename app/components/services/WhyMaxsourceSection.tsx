@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { WordPressPage } from "../../lib/wordpress-pages";
 import SectionIntro from "../common/SectionIntro";
 import {
@@ -16,12 +17,29 @@ export default function WhyMaxsourceSection({ page }: { page: WordPressPage }) {
   const normalizedContent = normalizeWordPressHtml(content);
   const headingMatch = headingPattern.exec(normalizedContent);
   const heading = headingMatch?.[1];
+  const actionMatch =
+    page.slug === "partner-with-us"
+      ? /<a\b([^>]*)>([\s\S]*?)<\/a>/i.exec(normalizedContent)
+      : null;
+  const hrefMatch = actionMatch
+    ? /\bhref=(["'])(.*?)\1/i.exec(actionMatch[1])
+    : null;
+  const actionLabel = actionMatch
+    ? stripWordPressTagsPreservingBreaks(actionMatch[2])
+    : "";
+  const actionHref =
+    hrefMatch?.[2] && hrefMatch[2] !== "#" && hrefMatch[2].startsWith("/")
+      ? hrefMatch[2]
+      : "/contact/";
+  const contentWithoutAction = actionMatch
+    ? normalizedContent.replace(actionMatch[0], "")
+    : normalizedContent;
   const eyebrow = headingMatch
-    ? stripWordPressTagsPreservingBreaks(normalizedContent.slice(0, headingMatch.index)) || "Why Maxsource"
+    ? stripWordPressTagsPreservingBreaks(contentWithoutAction.slice(0, headingMatch.index)) || "Why Maxsource"
     : "Why Maxsource";
   const description = headingMatch
-    ? normalizedContent.slice(headingMatch.index + headingMatch[0].length).trim()
-    : normalizedContent;
+    ? contentWithoutAction.slice(headingMatch.index + headingMatch[0].length).trim()
+    : contentWithoutAction;
   const sectionId = `why-maxsource-${page.id}`;
 
   return (
@@ -36,6 +54,13 @@ export default function WhyMaxsourceSection({ page }: { page: WordPressPage }) {
           title={heading ? stripWordPressTagsPreservingBreaks(heading) : undefined}
           description={description ? stripWordPressTagsPreservingBreaks(description) : undefined}
           highlight={["Maxsource", "Since 2013", "one-stop"]}
+          action={
+            actionLabel ? (
+              <Link className="button" href={actionHref}>
+                {actionLabel}
+              </Link>
+            ) : undefined
+          }
           titleId={heading ? sectionId : undefined}
         />
       </div>

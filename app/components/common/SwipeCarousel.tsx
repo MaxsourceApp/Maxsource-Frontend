@@ -3,10 +3,13 @@
 import {
   Children,
   type ReactNode,
+  useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
+import useCarouselAutoPlay from "./useCarouselAutoPlay";
 
 export default function SwipeCarousel({
   children,
@@ -21,7 +24,25 @@ export default function SwipeCarousel({
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isScrollable, setIsScrollable] = useState(false);
   const itemCount = Children.count(children);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    const updateScrollable = () => {
+      setIsScrollable(viewport.scrollWidth > viewport.clientWidth + 1);
+    };
+
+    updateScrollable();
+    const observer = new ResizeObserver(updateScrollable);
+    observer.observe(viewport);
+    Array.from(viewport.children).forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [itemCount]);
 
   useLayoutEffect(() => {
     if (resetKey === undefined || !viewportRef.current) {
@@ -35,7 +56,7 @@ export default function SwipeCarousel({
     setActiveIndex(0);
   }, [resetKey]);
 
-  function goToItem(index: number) {
+  const goToItem = useCallback((index: number) => {
     const viewport = viewportRef.current;
     if (!viewport) {
       return;
@@ -48,7 +69,17 @@ export default function SwipeCarousel({
 
     viewport.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
     setActiveIndex(index);
-  }
+  }, []);
+
+  const advanceItem = useCallback(() => {
+    goToItem((activeIndex + 1) % itemCount);
+  }, [activeIndex, goToItem, itemCount]);
+  useCarouselAutoPlay({
+    itemCount,
+    currentIndex: activeIndex,
+    onAdvance: advanceItem,
+    enabled: isScrollable,
+  });
 
   function updateActiveItem() {
     const viewport = viewportRef.current;

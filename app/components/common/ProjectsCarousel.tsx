@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ProjectPost } from "../../lib/projects";
 import { normalizeWordPressHtml } from "./WordPressText";
+import useCarouselAutoPlay from "./useCarouselAutoPlay";
 
 interface ProjectsCarouselProps {
   projects: ProjectPost[];
@@ -26,12 +27,20 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
   const pageCount = Math.max(1, projects.length - cardsPerPage + 1);
   const currentPage = Math.min(activePage, pageCount - 1);
   const slideWidth = 100 / pageCount;
+  const advancePage = useCallback(() => {
+    setActivePage((page) => (page + 1) % pageCount);
+  }, [pageCount]);
+  const { isPlaying } = useCarouselAutoPlay({
+    itemCount: pageCount,
+    currentIndex: currentPage,
+    onAdvance: advancePage,
+  });
 
   return (
     <div className="projects-carousel">
       <div
         className="projects-carousel__viewport"
-        aria-live="polite"
+        aria-live={isPlaying ? "off" : "polite"}
         onTouchStart={(event) => {
           touchStartX.current = event.touches[0]?.clientX ?? null;
         }}
