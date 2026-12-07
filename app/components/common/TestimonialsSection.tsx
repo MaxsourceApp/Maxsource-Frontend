@@ -7,9 +7,20 @@ function getTestimonial(content: string, id: number): Testimonial {
   content = normalizeWordPressHtml(content);
   const heading = /<h5\b[^>]*>([\s\S]*?)<\/h5>/i.exec(content);
   const nameHtml = heading?.[1]?.trim() ?? "";
-  const quoteHtml = content
+  const quoteContent = content
     .slice(0, heading?.index ?? content.length)
-    .replace(/^\s*<a\b[^>]*>\s*<img\b[^>]*\/?>\s*<\/a>/i, "")
+    .replace(/^\s*<a\b[^>]*>\s*<img\b[^>]*\/?>\s*<\/a>/i, "");
+  const images = Array.from(quoteContent.matchAll(/<img\b[^>]*>/gi));
+  const authorImage = images[images.length - 1]?.[0];
+  const imageSource = authorImage
+    ? /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(authorImage)
+    : null;
+  const avatarSrc =
+    imageSource?.[1] ?? imageSource?.[2] ?? imageSource?.[3] ?? "";
+  const quoteHtml = (authorImage
+    ? quoteContent.replace(authorImage, "")
+    : quoteContent)
+    .replace(/(?:\s*<br\s*\/?>)+\s*$/i, "")
     .trim();
   const details = heading
     ? content.slice(heading.index + heading[0].length)
@@ -34,6 +45,7 @@ function getTestimonial(content: string, id: number): Testimonial {
     quoteHtml,
     nameHtml,
     initials: initials || "•",
+    avatarSrc: avatarSrc || undefined,
     role: detailLines[0] ?? "",
     location: detailLines[1] ?? "",
   };

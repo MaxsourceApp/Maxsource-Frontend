@@ -8,6 +8,7 @@ export interface Testimonial {
   quoteHtml: string;
   nameHtml: string;
   initials: string;
+  avatarSrc?: string;
   role: string;
   location: string;
 }
@@ -85,7 +86,12 @@ export default function TestimonialsCarousel({
                   />
                   <div className="testimonial-card__author">
                     <span className="testimonial-card__avatar" aria-hidden="true">
-                      {testimonial.initials}
+                      {testimonial.avatarSrc ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- WordPress image hosts are dynamic in this static export.
+                        <img src={testimonial.avatarSrc} alt="" />
+                      ) : (
+                        testimonial.initials
+                      )}
                     </span>
                     <div className="testimonial-card__author-info">
                       <h3 dangerouslySetInnerHTML={{ __html: testimonial.nameHtml }} />
