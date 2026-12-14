@@ -4,6 +4,17 @@ export interface WordPressPage {
   title: { rendered: string };
   content: { rendered: string };
   excerpt: { rendered: string };
+  yoast_keywords?: string;
+  yoast_head_json?: {
+    title?: string;
+    description?: string;
+    keywords?: string | string[];
+    og_title?: string;
+    og_description?: string;
+    og_site_name?: string;
+    og_image?: { url: string }[];
+    twitter_card?: string;
+  };
   acf?: {
     background_imagevideo?: unknown;
     banner_small_title?: string;
