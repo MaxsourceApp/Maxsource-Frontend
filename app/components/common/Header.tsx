@@ -98,17 +98,22 @@ function MenuLink({
   showArrow = false,
   label,
   onNavigate,
+  suppressActiveStyle = false,
 }: {
   item: MenuItem;
   showArrow?: boolean;
   label?: string;
   onNavigate?: () => void;
+  suppressActiveStyle?: boolean;
 }) {
   const pathname = normalizePathname(usePathname() ?? "/");
   const href = getMenuHref(item.url);
   const isCurrentPage =
     href.startsWith("/") && normalizePathname(href) === pathname;
-  const className = isMenuItemActive(item, pathname) ? "is-active" : undefined;
+  const className =
+    !suppressActiveStyle && isMenuItemActive(item, pathname)
+      ? "is-active"
+      : undefined;
   const content = (
     <>
       {label ?? item.title}
@@ -176,7 +181,11 @@ function MobileNavigation({
             <ul className="mobile-navigation__links">
               {activeMenu.children.map((item) => (
                 <li key={item.id}>
-                  <MenuLink item={item} onNavigate={onNavigate} />
+                  <MenuLink
+                    item={item}
+                    onNavigate={onNavigate}
+                    suppressActiveStyle
+                  />
                 </li>
               ))}
             </ul>
@@ -192,7 +201,11 @@ function MobileNavigation({
                     key={category.id}
                   >
                     <div className="mobile-navigation__category-heading">
-                      <MenuLink item={category} onNavigate={onNavigate} />
+                      <MenuLink
+                        item={category}
+                        onNavigate={onNavigate}
+                        suppressActiveStyle
+                      />
                       {hasChildren && (
                         <button
                           type="button"
@@ -221,7 +234,11 @@ function MobileNavigation({
                       <ul className="mobile-navigation__links">
                         {category.children.map((child) => (
                           <li key={child.id}>
-                            <MenuLink item={child} onNavigate={onNavigate} />
+                            <MenuLink
+                              item={child}
+                              onNavigate={onNavigate}
+                              suppressActiveStyle
+                            />
                           </li>
                         ))}
                       </ul>
@@ -438,7 +455,13 @@ export default function Header({ initialData }: { initialData: HeaderData | null
                         <div className="mega-menu mega-menu--about">
                           <nav className="about-menu__links" aria-label="About Us pages">
                             {item.children.map((child) => (
-                              <MenuLink item={child} key={child.id} showArrow onNavigate={closeMegaMenu} />
+                              <MenuLink
+                                item={child}
+                                key={child.id}
+                                showArrow
+                                onNavigate={closeMegaMenu}
+                                suppressActiveStyle
+                              />
                             ))}
                           </nav>
                           <aside className="about-menu__feature">
@@ -455,7 +478,11 @@ export default function Header({ initialData }: { initialData: HeaderData | null
                                   key={category.id}
                                   onMouseEnter={() => setActiveCategoryId(category.id)}
                                 >
-                                  <MenuLink item={category} onNavigate={closeMegaMenu} />
+                                  <MenuLink
+                                    item={category}
+                                    onNavigate={closeMegaMenu}
+                                    suppressActiveStyle
+                                  />
 
                                   <MegaMenuArrow />
                                 </div>
@@ -476,17 +503,28 @@ export default function Header({ initialData }: { initialData: HeaderData | null
                                     item={category}
                                     label="View all"
                                     onNavigate={closeMegaMenu}
+                                    suppressActiveStyle
                                   />
                                 </div>
                                 {category.children.length > 0 ? (
                                   <ul className="mega-menu__links">
                                     {category.children.map((child) => (
-                                      <li key={child.id}><MenuLink item={child} onNavigate={closeMegaMenu} /></li>
+                                      <li key={child.id}>
+                                        <MenuLink
+                                          item={child}
+                                          onNavigate={closeMegaMenu}
+                                          suppressActiveStyle
+                                        />
+                                      </li>
                                     ))}
                                   </ul>
                                 ) : (
                                   <p className="mega-menu__empty">
-                                    <MenuLink item={category} onNavigate={closeMegaMenu} />
+                                    <MenuLink
+                                      item={category}
+                                      onNavigate={closeMegaMenu}
+                                      suppressActiveStyle
+                                    />
                                   </p>
                                 )}
                               </div>
