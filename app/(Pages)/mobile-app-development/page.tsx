@@ -1,4 +1,8 @@
 import WordPressPageLayout from "../../components/common/WordPressPageLayout";
+import { getWordPressPageMetadata } from "../../lib/wordpress-pages";
+
+export const generateMetadata = () =>
+  getWordPressPageMetadata("mobile-app-development");
 
 export default function MobileAppDevelopmentPage() {
   return (

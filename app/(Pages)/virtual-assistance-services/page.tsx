@@ -1,4 +1,8 @@
 import WordPressPageLayout from "../../components/common/WordPressPageLayout";
+import { getWordPressPageMetadata } from "../../lib/wordpress-pages";
+
+export const generateMetadata = () =>
+  getWordPressPageMetadata("virtual-assistance-services");
 
 export default function VirtualAssistanceServicesPage() {
   return (

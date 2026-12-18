@@ -1,4 +1,7 @@
 import WordPressPageLayout from "../../components/common/WordPressPageLayout";
+import { getWordPressPageMetadata } from "../../lib/wordpress-pages";
+
+export const generateMetadata = () => getWordPressPageMetadata("ai-solutions");
 
 export default function AiSolutionsPage() {
   return (

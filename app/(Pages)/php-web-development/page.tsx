@@ -1,4 +1,8 @@
 import WordPressPageLayout from "../../components/common/WordPressPageLayout";
+import { getWordPressPageMetadata } from "../../lib/wordpress-pages";
+
+export const generateMetadata = () =>
+  getWordPressPageMetadata("php-web-development");
 
 export default function PhpWebDevelopmentPage() {
   return (

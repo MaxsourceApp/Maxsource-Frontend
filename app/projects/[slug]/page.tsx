@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { stripWordPressTagsPreservingBreaks } from "../../components/common/WordPressText";
 import {
   getProjectBySlug,
   getProjectFooterImage,
@@ -20,6 +22,43 @@ function ProjectFooterImage({ src, alt }: { src: string; alt: string }) {
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) {
+    return {};
+  }
+
+  const title = stripWordPressTagsPreservingBreaks(project.title.rendered);
+  const featuredImage = project._embedded?.["wp:featuredmedia"]?.[0];
+  return {
+    title,
+    openGraph: {
+      type: "article",
+      title,
+      ...(featuredImage
+        ? {
+            images: [
+              {
+                url: featuredImage.source_url,
+                alt: featuredImage.alt_text ?? title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: featuredImage ? "summary_large_image" : "summary",
+      title,
+      ...(featuredImage ? { images: [featuredImage.source_url] } : {}),
+    },
+  };
 }
 
 export default async function ProjectPage({

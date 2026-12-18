@@ -22,10 +22,33 @@ export async function generateMetadata({
   const post = await getBlogPostBySlug(slug);
   if (!post) return { title: "Blog post not found" };
 
+  const title = stripWordPressTagsPreservingBreaks(post.title.rendered);
   const description = stripWordPressTagsPreservingBreaks(post.excerpt.rendered);
+  const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0];
   return {
-    title: stripWordPressTagsPreservingBreaks(post.title.rendered),
+    title,
     ...(description ? { description } : {}),
+    openGraph: {
+      type: "article",
+      title,
+      ...(description ? { description } : {}),
+      ...(featuredImage
+        ? {
+            images: [
+              {
+                url: featuredImage.source_url,
+                alt: featuredImage.alt_text ?? title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: featuredImage ? "summary_large_image" : "summary",
+      title,
+      ...(description ? { description } : {}),
+      ...(featuredImage ? { images: [featuredImage.source_url] } : {}),
+    },
   };
 }
 

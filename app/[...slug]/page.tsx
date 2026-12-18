@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import WordPressPageLayout from "../components/common/WordPressPageLayout";
 import {
+  getWordPressPageMetadata,
   getWordPressPagePathSegments,
   getWordPressPageRoutes,
 } from "../lib/wordpress-pages";
@@ -33,6 +35,15 @@ const dedicatedPageSlugs = new Set([
 ]);
 
 export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return getWordPressPageMetadata(slug[slug.length - 1]);
+}
 
 export async function generateStaticParams() {
   const pages = await getWordPressPageRoutes();

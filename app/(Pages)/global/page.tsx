@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import type { Metadata } from "next";
 import CallToActionSection from "../../components/common/CallToActionSection";
 import HowItWorksSection from "../../components/common/HowItWorksSection";
 import PageBanner from "../../components/common/PageBanner";
@@ -9,14 +8,19 @@ import {
   stripWordPressTagsPreservingBreaks,
   wrapBareTextInParagraphs,
 } from "../../components/common/WordPressText";
-import { getWordPressPage, type WordPressPage } from "../../lib/wordpress-pages";
+import {
+  getWordPressPage,
+  getWordPressPageMetadata,
+  type WordPressPage,
+} from "../../lib/wordpress-pages";
 import "./global.css";
 
-export const metadata: Metadata = {
-  title: "Global | Maxsource Technologies",
-  description:
-    "Maxsource Technologies provides AI automation, custom software development, dedicated offshore teams, healthcare technology, ecommerce development, and digital marketing services to businesses across the United States and global markets.",
-};
+export const generateMetadata = () =>
+  getWordPressPageMetadata("global", {
+    title: "Global | Maxsource Technologies",
+    description:
+      "Maxsource Technologies provides AI automation, custom software development, dedicated offshore teams, healthcare technology, ecommerce development, and digital marketing services to businesses across the United States and global markets.",
+  });
 
 const defaultGlobalPage: WordPressPage = {
   id: 0,

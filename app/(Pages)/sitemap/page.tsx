@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import CallToActionSection from "../../components/common/CallToActionSection";
 import PageBanner from "../../components/common/PageBanner";
 import WordPressText from "../../components/common/WordPressText";
 import {
   getWordPressPage,
+  getWordPressPageMetadata,
   getWordPressPagePathSegments,
   getWordPressPageRoutes,
   type WordPressPage,
@@ -12,10 +12,12 @@ import {
 } from "../../lib/wordpress-pages";
 import "./sitemap.css";
 
-export const metadata: Metadata = {
-  title: "Sitemap | Maxsource Technologies",
-  description: "Browse the pages and services available on the Maxsource Technologies website.",
-};
+export const generateMetadata = () =>
+  getWordPressPageMetadata("sitemap", {
+    title: "Sitemap | Maxsource Technologies",
+    description:
+      "Browse the pages and services available on the Maxsource Technologies website.",
+  });
 
 const defaultSitemapPage: WordPressPage = {
   id: 0,
