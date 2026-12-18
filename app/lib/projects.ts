@@ -1,4 +1,6 @@
-export interface ProjectPost {
+import type { WordPressMetadataSource } from "./wordpress-pages";
+
+export interface ProjectPost extends WordPressMetadataSource {
   id: number;
   slug: string;
   title: { rendered: string };

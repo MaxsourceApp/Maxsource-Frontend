@@ -6,7 +6,10 @@ import {
   getProjectFooterImage,
   getProjects,
 } from "../../lib/projects";
-import { getWordPressPage } from "../../lib/wordpress-pages";
+import {
+  buildWordPressMetadata,
+  getWordPressPage,
+} from "../../lib/wordpress-pages";
 import CallToActionSection from "../../components/common/CallToActionSection";
 import ProjectDetailBanner from "../../components/projects/ProjectDetailBanner";
 import ProjectDetailSections from "../../components/projects/ProjectDetailSections";
@@ -36,29 +39,7 @@ export async function generateMetadata({
   }
 
   const title = stripWordPressTagsPreservingBreaks(project.title.rendered);
-  const featuredImage = project._embedded?.["wp:featuredmedia"]?.[0];
-  return {
-    title,
-    openGraph: {
-      type: "article",
-      title,
-      ...(featuredImage
-        ? {
-            images: [
-              {
-                url: featuredImage.source_url,
-                alt: featuredImage.alt_text ?? title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: featuredImage ? "summary_large_image" : "summary",
-      title,
-      ...(featuredImage ? { images: [featuredImage.source_url] } : {}),
-    },
-  };
+  return buildWordPressMetadata(project, { title }, "article");
 }
 
 export default async function ProjectPage({

@@ -1,4 +1,6 @@
-export interface BlogPost {
+import type { WordPressMetadataSource } from "./wordpress-pages";
+
+export interface BlogPost extends WordPressMetadataSource {
   id: number;
   slug: string;
   date: string;

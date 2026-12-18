@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BlogPostPage from "../../components/blog/BlogPostPage";
 import { stripWordPressTagsPreservingBreaks } from "../../components/common/WordPressText";
 import { getBlogPostBySlug, getBlogPosts } from "../../lib/posts";
+import { buildWordPressMetadata } from "../../lib/wordpress-pages";
 
 type BlogPostRouteProps = {
   params: Promise<{ slug: string }>;
@@ -24,32 +25,7 @@ export async function generateMetadata({
 
   const title = stripWordPressTagsPreservingBreaks(post.title.rendered);
   const description = stripWordPressTagsPreservingBreaks(post.excerpt.rendered);
-  const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0];
-  return {
-    title,
-    ...(description ? { description } : {}),
-    openGraph: {
-      type: "article",
-      title,
-      ...(description ? { description } : {}),
-      ...(featuredImage
-        ? {
-            images: [
-              {
-                url: featuredImage.source_url,
-                alt: featuredImage.alt_text ?? title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: featuredImage ? "summary_large_image" : "summary",
-      title,
-      ...(description ? { description } : {}),
-      ...(featuredImage ? { images: [featuredImage.source_url] } : {}),
-    },
-  };
+  return buildWordPressMetadata(post, { title, description }, "article");
 }
 
 export default async function BlogPostRoute({ params }: BlogPostRouteProps) {

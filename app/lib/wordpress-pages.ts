@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
 
-export interface WordPressPage {
+export interface WordPressPage extends WordPressMetadataSource {
   id: number;
   slug: string;
   title: { rendered: string };
   content: { rendered: string };
   excerpt: { rendered: string };
-  yoast_keywords?: string;
-  yoast_head_json?: {
-    title?: string;
-    description?: string;
-    keywords?: string | string[];
-    og_title?: string;
-    og_description?: string;
-    og_site_name?: string;
-    og_image?: { url: string }[];
-    twitter_card?: string;
-  };
   acf?: {
     background_imagevideo?: unknown;
     banner_small_title?: string;
@@ -145,9 +134,28 @@ export interface WordPressPage {
     industries_column_7?: string;
     industries_column_8?: string;
   };
-  _embedded?: {
-    "wp:featuredmedia"?: { source_url: string; alt_text?: string }[];
-  };
+  _embedded?: WordPressEmbeddedData;
+}
+
+export interface WordPressSeoHead {
+  title?: string;
+  description?: string;
+  keywords?: string | string[];
+  og_title?: string;
+  og_description?: string;
+  og_site_name?: string;
+  og_image?: { url: string }[];
+  twitter_card?: string;
+}
+
+export interface WordPressEmbeddedData {
+  "wp:featuredmedia"?: { source_url: string; alt_text?: string }[];
+}
+
+export interface WordPressMetadataSource {
+  yoast_keywords?: string;
+  yoast_head_json?: WordPressSeoHead;
+  _embedded?: WordPressEmbeddedData;
 }
 
 export interface WordPressPageRoute {
@@ -157,24 +165,20 @@ export interface WordPressPageRoute {
   title: { rendered: string };
 }
 
-export async function getWordPressPageMetadata(
-  slug: string,
+export function buildWordPressMetadata(
+  source: WordPressMetadataSource,
   fallback: { title?: string; description?: string } = {},
-): Promise<Metadata> {
-  const page = await getWordPressPage(slug);
-  if (!page) {
-    return fallback;
-  }
-
-  const seo = page.yoast_head_json;
-  const featuredImage = page._embedded?.["wp:featuredmedia"]?.[0];
+  openGraphType: "website" | "article" = "website",
+): Metadata {
+  const seo = source.yoast_head_json;
+  const featuredImage = source._embedded?.["wp:featuredmedia"]?.[0];
   const imageUrl =
     featuredImage?.source_url ??
     seo?.og_image?.[0]?.url.replace(/^http:\/\//i, "https://");
   const title = seo?.title ?? fallback.title;
   const description = seo?.description ?? fallback.description;
   const siteName = seo?.og_site_name;
-  const keywords = page.yoast_keywords ?? seo?.keywords;
+  const keywords = source.yoast_keywords ?? seo?.keywords;
 
   return {
     ...(title ? { title } : {}),
@@ -182,7 +186,7 @@ export async function getWordPressPageMetadata(
     ...(keywords ? { keywords } : {}),
     ...(siteName ? { applicationName: siteName } : {}),
     openGraph: {
-      type: "website",
+      type: openGraphType,
       ...(seo?.og_title || title ? { title: seo?.og_title ?? title } : {}),
       ...(seo?.og_description || description
         ? { description: seo?.og_description ?? description }
@@ -206,6 +210,18 @@ export async function getWordPressPageMetadata(
       ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
+}
+
+export async function getWordPressPageMetadata(
+  slug: string,
+  fallback: { title?: string; description?: string } = {},
+): Promise<Metadata> {
+  const page = await getWordPressPage(slug);
+  if (!page) {
+    return fallback;
+  }
+
+  return buildWordPressMetadata(page, fallback);
 }
 
 function getPagesApiUrl() {
