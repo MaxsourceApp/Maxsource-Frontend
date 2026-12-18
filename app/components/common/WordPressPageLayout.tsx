@@ -188,7 +188,7 @@ export default async function WordPressPageLayout({
         />
       )}
       {children}
-      <WordPressPageContent page={page} />
+      {slug !== "home" && <WordPressPageContent page={page} />}
       {slug === "home" && <TestimonialsSection />}
       {slug === "home" && <HowItWorksSection />}
       {slug === "work" && <HowItWorksSection />}
