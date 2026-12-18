@@ -53,3 +53,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AboutUsPage() {
   return <WordPressPageLayout slug="about-us" />;
 }
+
+// Next commit
