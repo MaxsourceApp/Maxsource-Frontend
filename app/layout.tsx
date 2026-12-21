@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "./components/common/Header";
 import Footer from "./components/common/Footer";
+import RouteTransitionLoader from "./components/common/RouteTransitionLoader";
 import { getHeaderData } from "./lib/header-menu";
 import { getThemePresentation } from "./lib/theme-settings";
 import "./globals.css";
@@ -49,7 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <Header initialData={headerData} />
-        {children}
+        <RouteTransitionLoader>{children}</RouteTransitionLoader>
         <Footer headerData={headerData} />
       </body>
     </html>

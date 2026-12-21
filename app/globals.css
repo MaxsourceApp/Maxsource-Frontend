@@ -53,6 +53,156 @@ h6 {
   flex: 1;
 }
 
+.page-loading {
+  flex: 1;
+  background: #fff;
+}
+
+.page-loading__hero {
+  display: flex;
+  min-height: clamp(400px, 62vh, 600px);
+  align-items: center;
+  padding: 72px 24px;
+  background: #100e0d;
+}
+
+.page-loading__hero-inner,
+.page-loading__content {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.page-loading__hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.page-loading__bar {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e8e5e1 25%, #f5f3f0 50%, #e8e5e1 75%);
+  background-size: 200% 100%;
+  animation: page-loading-shimmer 1.5s ease-in-out infinite;
+}
+
+.page-loading__hero .page-loading__bar {
+  background: linear-gradient(90deg, #292623 25%, #3a3632 50%, #292623 75%);
+  background-size: 200% 100%;
+}
+
+.page-loading__bar--eyebrow {
+  width: 130px;
+  height: 12px;
+}
+
+.page-loading__bar--title {
+  width: min(680px, 82vw);
+  height: clamp(34px, 5vw, 58px);
+}
+
+.page-loading__bar--title-short {
+  width: min(420px, 58vw);
+  margin-top: -12px;
+}
+
+.page-loading__bar--description {
+  width: min(560px, 76vw);
+  height: 16px;
+  margin-top: 6px;
+}
+
+.page-loading__bar--button {
+  width: 150px;
+  height: 48px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.page-loading__content {
+  padding: 64px 24px 80px;
+}
+
+.page-loading__section-heading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.page-loading__bar--section-title {
+  width: min(380px, 70vw);
+  height: 36px;
+}
+
+.page-loading__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.page-loading__card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.page-loading__bar--media {
+  width: 100%;
+  aspect-ratio: 1.55;
+  border-radius: 10px;
+}
+
+.page-loading__bar--card-title {
+  width: 72%;
+  height: 20px;
+  margin-top: 4px;
+}
+
+.page-loading__bar--card-copy {
+  width: 100%;
+  height: 12px;
+}
+
+.page-loading__bar--card-copy-short {
+  width: 68%;
+  margin-top: -7px;
+}
+
+@keyframes page-loading-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-loading__hero {
+    min-height: 360px;
+    padding: 56px 18px;
+  }
+
+  .page-loading__content {
+    padding: 48px 18px 60px;
+  }
+
+  .page-loading__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .page-loading__card:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading__bar {
+    animation: none;
+  }
+}
+
 .page-banner {
   position: relative;
   display: flex;
