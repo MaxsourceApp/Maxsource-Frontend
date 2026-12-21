@@ -13,10 +13,46 @@ const colorSettings = {
 interface ThemePresentation {
   cssText: string;
   fontStylesheet: string | null;
+  siteIconUrl: string | null;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+function getSafeIconUrl(value: unknown, baseUrl: string): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+
+  try {
+    const url = new URL(value, baseUrl);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (url.protocol === "http:") url.protocol = "https:";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function getSiteIconUrl(apiBase: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${apiBase}/`, {
+      headers: { Accept: "application/json" },
+      cache: "force-cache",
+    });
+    if (!response.ok) {
+      throw new Error(`WordPress returned ${response.status} for site settings.`);
+    }
+
+    const data: unknown = await response.json();
+    if (!isRecord(data)) {
+      throw new Error("WordPress returned invalid site settings.");
+    }
+
+    return getSafeIconUrl(data.site_icon_url, apiBase);
+  } catch (error) {
+    console.error("Site icon error:", error);
+    return null;
+  }
 }
 
 function isFontWeight(value: unknown): value is string {
@@ -27,7 +63,7 @@ export async function getThemePresentation(): Promise<ThemePresentation> {
   const apiUrl = process.env.NEXT_PUBLIC_WORDPRESS_API_URL;
   if (!apiUrl) {
     console.error("Theme settings error: NEXT_PUBLIC_WORDPRESS_API_URL is not configured.");
-    return { cssText: "", fontStylesheet: null };
+    return { cssText: "", fontStylesheet: null, siteIconUrl: null };
   }
 
   try {
@@ -47,6 +83,8 @@ export async function getThemePresentation(): Promise<ThemePresentation> {
     if (!isRecord(data)) {
       throw new Error("WordPress returned an invalid theme settings response.");
     }
+
+    const siteIconUrl = await getSiteIconUrl(apiBase);
 
     const declarations: string[] = [];
     for (const [setting, variable] of Object.entries(colorSettings)) {
@@ -104,9 +142,10 @@ export async function getThemePresentation(): Promise<ThemePresentation> {
     return {
       cssText: declarations.length > 0 ? `:root{${declarations.join(";")}}` : "",
       fontStylesheet,
+      siteIconUrl,
     };
   } catch (error) {
     console.error("Theme settings error:", error);
-    return { cssText: "", fontStylesheet: null };
+    return { cssText: "", fontStylesheet: null, siteIconUrl: null };
   }
 }

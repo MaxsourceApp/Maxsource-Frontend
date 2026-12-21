@@ -18,10 +18,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Maxsource Technologies",
-  description: "AI automation, software development, and digital services.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const theme = await getThemePresentation();
+  return {
+    title: "Maxsource Technologies",
+    description: "AI automation, software development, and digital services.",
+    ...(theme.siteIconUrl ? { icons: { icon: theme.siteIconUrl } } : {}),
+  };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [headerData, theme] = await Promise.all([
