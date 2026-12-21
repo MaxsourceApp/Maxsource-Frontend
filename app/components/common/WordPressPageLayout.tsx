@@ -18,7 +18,6 @@ import ProjectsSection from "./ProjectsSection";
 import TestimonialsSection from "./TestimonialsSection";
 import HowItWorksSection from "./HowItWorksSection";
 import CallToActionSection from "./CallToActionSection";
-import WordPressPageContent from "./WordPressPageContent";
 import {
   OurExpertiseSection,
   VisionMissionSection,
@@ -188,7 +187,6 @@ export default async function WordPressPageLayout({
         />
       )}
       {children}
-      {slug !== "home" && <WordPressPageContent page={page} />}
       {slug === "home" && <TestimonialsSection />}
       {slug === "home" && <HowItWorksSection />}
       {slug === "work" && <HowItWorksSection />}

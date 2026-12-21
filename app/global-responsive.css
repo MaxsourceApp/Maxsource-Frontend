@@ -746,10 +746,6 @@ gap: 17px;
     gap: 14px 20px;
   }
 
-  .content-page__image-wrap {
-    width: calc(100% - 28px);
-  }
-
   .what-we-do {
     width: min(calc(100% - 36px), 1100px);
   }

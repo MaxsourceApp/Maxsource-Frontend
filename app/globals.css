@@ -772,19 +772,6 @@ address.site-footer__contact span svg {
   margin: 0 auto;
 }
 
-.content-page__image-wrap {
-  width: min(100% - 48px, 960px);
-  margin: 44px auto 0;
-}
-
-.content-page__image {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
 .content-page__body {
   padding: 48px 24px 80px;
   font-size: 16px;
