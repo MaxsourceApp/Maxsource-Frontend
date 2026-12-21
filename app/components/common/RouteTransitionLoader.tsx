@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import PageLoadingSkeleton from "./PageLoadingSkeleton";
 
@@ -12,11 +12,14 @@ export default function RouteTransitionLoader({
   const pathname = usePathname();
   const [pendingPath, setPendingPath] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const visibleSinceRef = useRef<number | null>(null);
 
   useEffect(() => {
     function startForPath(destinationPath: string) {
       if (destinationPath !== pathname) {
+        visibleSinceRef.current = Date.now();
         setPendingPath(destinationPath);
+        setIsVisible(true);
       }
     }
 
@@ -66,23 +69,23 @@ export default function RouteTransitionLoader({
   useEffect(() => {
     if (!pendingPath) return;
     if (pendingPath === pathname) {
+      const visibleSince = visibleSinceRef.current ?? Date.now();
+      const remainingTime = Math.max(0, 350 - (Date.now() - visibleSince));
       const finishTimer = window.setTimeout(() => {
         setPendingPath(null);
         setIsVisible(false);
-      }, 0);
+        visibleSinceRef.current = null;
+      }, remainingTime);
       return () => window.clearTimeout(finishTimer);
     }
 
-    const showTimer = window.setTimeout(() => setIsVisible(true), 120);
     const safetyTimer = window.setTimeout(() => {
       setPendingPath(null);
       setIsVisible(false);
+      visibleSinceRef.current = null;
     }, 15000);
 
-    return () => {
-      window.clearTimeout(showTimer);
-      window.clearTimeout(safetyTimer);
-    };
+    return () => window.clearTimeout(safetyTimer);
   }, [pathname, pendingPath]);
 
   return isVisible ? <PageLoadingSkeleton /> : children;
