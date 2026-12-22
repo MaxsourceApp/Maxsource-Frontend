@@ -165,6 +165,37 @@ export interface WordPressPageRoute {
   title: { rendered: string };
 }
 
+function decodeMetadataText(value: string) {
+  const namedEntities: Record<string, string> = {
+    amp: "&",
+    apos: "'",
+    gt: ">",
+    lt: "<",
+    nbsp: " ",
+    quot: '"',
+  };
+
+  return value.replace(
+    /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,
+    (entity, token: string) => {
+      if (token.startsWith("#")) {
+        const isHex = token[1]?.toLowerCase() === "x";
+        const codePoint = Number.parseInt(
+          token.slice(isHex ? 2 : 1),
+          isHex ? 16 : 10,
+        );
+        return Number.isInteger(codePoint) &&
+          codePoint >= 0 &&
+          codePoint <= 0x10ffff
+          ? String.fromCodePoint(codePoint)
+          : entity;
+      }
+
+      return namedEntities[token.toLowerCase()] ?? entity;
+    },
+  );
+}
+
 export function buildWordPressMetadata(
   source: WordPressMetadataSource,
   fallback: { title?: string; description?: string } = {},
@@ -175,10 +206,27 @@ export function buildWordPressMetadata(
   const imageUrl =
     featuredImage?.source_url ??
     seo?.og_image?.[0]?.url.replace(/^http:\/\//i, "https://");
-  const title = seo?.title ?? fallback.title;
-  const description = seo?.description ?? fallback.description;
-  const siteName = seo?.og_site_name;
-  const keywords = source.yoast_keywords ?? seo?.keywords;
+  const rawTitle = seo?.title ?? fallback.title;
+  const rawDescription = seo?.description ?? fallback.description;
+  const title = rawTitle ? decodeMetadataText(rawTitle) : undefined;
+  const description = rawDescription
+    ? decodeMetadataText(rawDescription)
+    : undefined;
+  const siteName = seo?.og_site_name
+    ? decodeMetadataText(seo.og_site_name)
+    : undefined;
+  const rawKeywords = source.yoast_keywords ?? seo?.keywords;
+  const keywords = Array.isArray(rawKeywords)
+    ? rawKeywords.map(decodeMetadataText)
+    : rawKeywords
+      ? decodeMetadataText(rawKeywords)
+      : undefined;
+  const openGraphTitle = seo?.og_title
+    ? decodeMetadataText(seo.og_title)
+    : undefined;
+  const openGraphDescription = seo?.og_description
+    ? decodeMetadataText(seo.og_description)
+    : undefined;
 
   return {
     ...(title ? { title } : {}),
@@ -187,9 +235,11 @@ export function buildWordPressMetadata(
     ...(siteName ? { applicationName: siteName } : {}),
     openGraph: {
       type: openGraphType,
-      ...(seo?.og_title || title ? { title: seo?.og_title ?? title } : {}),
-      ...(seo?.og_description || description
-        ? { description: seo?.og_description ?? description }
+      ...(openGraphTitle || title
+        ? { title: openGraphTitle ?? title }
+        : {}),
+      ...(openGraphDescription || description
+        ? { description: openGraphDescription ?? description }
         : {}),
       ...(siteName ? { siteName } : {}),
       ...(imageUrl

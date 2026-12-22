@@ -61,7 +61,7 @@ export default function RemoteTeamProcessTimeline({
       className="remote-team-process__steps"
       ref={timelineRef}
       data-animated={steps.length > 1 ? "true" : "false"}
-      data-paused={!canAnimate ? "true" : "false"}
+      data-paused={!canAnimate || !isInView ? "true" : "false"}
     >
       {steps.map((step, index) => {
         const state =
