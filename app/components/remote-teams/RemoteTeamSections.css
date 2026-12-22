@@ -201,38 +201,87 @@
 }
 
 .remote-team-process__step:not(:last-child):after {
-    content: "";
-    background: #E4E2DE;
-    width: calc(100% - 50px);
-    height: 2px;
-    position: absolute;
-    top: 25px;
-    left: calc(50% + 25px);
+  position: absolute;
+  top: 25px;
+  left: calc(50% + 25px);
+  width: calc(100% - 50px);
+  height: 2px;
+  background: #e4e2de;
+  content: "";
+  z-index: 0;
+  transition: background-color 500ms ease;
+}
+
+.remote-team-process__step:not(:last-child)::before {
+  position: absolute;
+  top: 25px;
+  left: calc(50% + 25px);
+  width: calc(100% - 50px);
+  height: 2px;
+  background: #fe0000;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 1;
+}
+
+.remote-team-process__steps[data-animated="true"]
+  .remote-team-process__step[data-connection="complete"]::before {
+  transform: scaleX(1);
+}
+
+.remote-team-process__steps[data-animated="true"]
+  .remote-team-process__step[data-connection="drawing"]::before {
+  animation: remote-team-process-line-draw 2.5s linear forwards;
+}
+
+.remote-team-process__steps[data-paused="true"]
+  .remote-team-process__step[data-connection="drawing"]::before,
+.remote-team-process__steps[data-paused="true"]
+  .remote-team-process__step--active
+  .remote-team-process__marker::after {
+  animation-play-state: paused;
 }
 
 .remote-team-process__marker {
-    z-index: 1;
-    color: #6B6A67;
-    background: #fff;
-    border: 2px solid #e1ded9;
-    border-radius: 50%;
-    justify-content: center;
-    align-items: center;
-    width: 50px;
-    height: 50px;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
-    display: flex;
-    position: relative;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e1ded9;
+  border-radius: 50%;
+  background: #fff;
+  color: #6b6a67;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    border-color 400ms ease,
+    background-color 400ms ease,
+    color 400ms ease,
+    box-shadow 400ms ease;
 }
 
-.remote-team-process__step:first-child .remote-team-process__marker {
+.remote-team-process__step--active .remote-team-process__marker {
   border-color: #fe0000;
   background: #fe0000;
   box-shadow: 0 0 0 8px rgb(254 0 0 / 16%);
   color: #fff;
   font-size: 16px;
+}
+
+.remote-team-process__steps[data-animated="true"]
+  .remote-team-process__step--active
+  .remote-team-process__marker::after {
+  position: absolute;
+  inset: -10px;
+  border: 2px solid rgb(254 0 0 / 55%);
+  border-radius: 50%;
+  content: "";
+  animation: remote-team-process-pulse 1.8s ease-out infinite;
 }
 
 .remote-team-process__label {
@@ -245,7 +294,7 @@
     letter-spacing: -0.34px;
 }
 
-.remote-team-process__step:first-child .remote-team-process__label {
+.remote-team-process__step--active .remote-team-process__label {
   color: #171614;
   font-weight: 600;
 }
@@ -254,6 +303,40 @@
   display: flex;
   justify-content: center;
   margin-top: 38px;
+}
+
+@keyframes remote-team-process-line-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes remote-team-process-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.82);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remote-team-process__step:not(:last-child)::after,
+  .remote-team-process__step:not(:last-child)::before,
+  .remote-team-process__marker {
+    transition: none;
+  }
+
+  .remote-team-process__step:not(:last-child)::before {
+    animation: none !important;
+  }
+
+  .remote-team-process__marker::after {
+    animation: none !important;
+  }
 }
 
 .remote-team-technologies {

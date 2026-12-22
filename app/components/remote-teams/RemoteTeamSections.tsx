@@ -5,6 +5,7 @@ import WordPressText, {
   normalizeWordPressHtml,
   stripWordPressTagsPreservingBreaks,
 } from "../common/WordPressText";
+import RemoteTeamProcessTimeline from "./RemoteTeamProcessTimeline";
 import "./RemoteTeamSections.css";
 
 interface RemoteTeamBenefit {
@@ -360,19 +361,7 @@ export function RemoteTeamProcessSection({ page }: { page: WordPressPage }) {
           titleId={sectionId}
         />
         {steps.length > 0 && (
-          <ol className="remote-team-process__steps">
-            {steps.map((step, index) => (
-              <li
-                className="remote-team-process__step"
-                key={`${page.id}-remote-process-${step.number}-${index}`}
-              >
-                <span className="remote-team-process__marker">
-                  {step.number.padStart(2, "0")}
-                </span>
-                <span className="remote-team-process__label">{step.label}</span>
-              </li>
-            ))}
-          </ol>
+          <RemoteTeamProcessTimeline steps={steps} pageId={page.id} />
         )}
         {actionText && (
           <div className="remote-team-process__action">
